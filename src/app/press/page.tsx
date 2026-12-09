@@ -25,22 +25,6 @@ export default function PressPage() {
     portfolio: "",
   });
 
-  const downloadOfficialLogoSvg = () => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" fill="none">
-  <rect width="600" height="220" fill="#11100E"/>
-  <text x="300" y="92" text-anchor="middle" fill="#E6C675" font-family="Georgia, serif" font-size="40" letter-spacing="8">THE PET CARPET</text>
-  <text x="300" y="132" text-anchor="middle" fill="#FBF9F5" font-family="Georgia, serif" font-size="20" letter-spacing="10">PETS FASHION WEEK</text>
-  <text x="300" y="168" text-anchor="middle" fill="#C59B38" font-family="Arial, sans-serif" font-size="14" letter-spacing="12">DUBAI 2027</text>
-</svg>`;
-    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "The_Pet_Carpet_Dubai_2027_Official_3Line_Logo.svg";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const PRESS_RELEASE_PDF = "/downloads/The_Pet_Carpet_Dubai_2027_Press_Release.pdf";
 
   return (
@@ -70,24 +54,45 @@ export default function PressPage() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-7 rounded-sm bg-[#0D0C0A] border border-[#C59B38]/25 flex flex-col justify-between gap-5">
-              <div className="space-y-2">
-                <Camera className="w-6 h-6 text-[#E6C675]" />
+              <div className="space-y-3">
+                <div className="flex items-center gap-4 bg-[#141210] border border-[#C59B38]/20 p-3 justify-center">
+                  <img
+                    src="/images/logo-full.png"
+                    alt="Official Full Logo"
+                    className="h-16 object-contain"
+                  />
+                  <img
+                    src="/images/logo-emblem.png"
+                    alt="Official Crowned Paw Emblem"
+                    className="h-14 object-contain"
+                  />
+                </div>
                 <h3 className="font-[family-name:var(--font-cinzel)] text-lg">
-                  Official 3-Line Gold Logo (SVG)
+                  Official Gold Logos (Transparent PNG)
                 </h3>
                 <p className="text-xs text-[#FBF9F5]/65">
-                  Vector master lockup of THE PET CARPET — PETS FASHION WEEK — DUBAI 2027 for print
-                  and broadcast graphics.
+                  High-resolution transparent PNG files of the official Full Lockup and Crowned
+                  Gold Paw Emblem for print, press, and broadcast.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={downloadOfficialLogoSvg}
-                className="btn-gold-outline py-3 text-[11px] rounded-sm inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Vector SVG</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href="/images/logo-full.png"
+                  download="The_Pet_Carpet_Official_Full_Logo.png"
+                  className="btn-gold-outline py-2.5 px-2 text-[10px] rounded-none inline-flex items-center justify-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  <span>Full Logo</span>
+                </a>
+                <a
+                  href="/images/logo-emblem.png"
+                  download="The_Pet_Carpet_Official_Emblem.png"
+                  className="btn-gold-outline py-2.5 px-2 text-[10px] rounded-none inline-flex items-center justify-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  <span>Emblem</span>
+                </a>
+              </div>
             </div>
 
             <div className="p-7 rounded-sm bg-[#0D0C0A] border border-[#C59B38]/25 flex flex-col justify-between gap-5">

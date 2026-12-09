@@ -104,8 +104,8 @@ export default function HomePage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
-            {/* Emblem + Edition Stamp */}
-            <CrownedPawEmblem className="w-12 h-12 sm:w-14 sm:h-14 mb-5 drop-shadow-[0_0_28px_rgba(230,198,117,0.5)]" />
+            {/* Official Crowned Gold Paw Emblem */}
+            <CrownedPawEmblem className="w-24 h-24 sm:w-28 sm:h-28 mb-4 drop-shadow-[0_0_36px_rgba(230,198,117,0.55)]" />
 
             <div className="flex items-center gap-4 mb-7">
               <span className="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#C59B38]/70" />
@@ -806,7 +806,7 @@ export default function HomePage() {
           {/* Double-Border Atelier Invitation Card */}
           <div className="p-2 border border-[#C59B38]/30 bg-[#0D0C0A]">
             <div className="border border-[#C59B38]/20 p-8 sm:p-14 text-center">
-              <CrownedPawEmblem className="w-10 h-10 mx-auto mb-5" />
+              <CrownedPawEmblem className="w-16 h-16 mx-auto mb-5" />
               <p className="text-[10px] uppercase tracking-[0.34em] text-[#E6C675] mb-3">
                 {t.vipAlert.kicker}
               </p>
