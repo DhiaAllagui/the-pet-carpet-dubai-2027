@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0D0C0A;
+  --color-charcoal: #161412;
+  --color-velvet: #1E1B18;
+  --color-gold-deep: #9E7822;
+  --color-gold: #C59B38;
+  --color-gold-light: #E6C675;
+  --color-gold-pale: #F5E5B8;
+  --color-crimson: #9E1B24;
+  --color-crimson-dark: #5C0D13;
+  --color-alabaster: #FBF9F5;
+  --color-ivory: #F2ECE1;
+  --color-ink: #141210;
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-editorial: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0D0C0A;
+    color: #FBF9F5;
+  }
+
+  body {
+    background-color: #0D0C0A;
+    color: #FBF9F5;
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-cairo), var(--font-jakarta), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(197, 155, 56, 0.35);
+    color: #FBF9F5;
+  }
+}
+
+/* Luxury Metallic Champagne Gold Text */
+.text-gold-gradient {
+  background: linear-gradient(
+    125deg,
+    #A57B20 0%,
+    #DFBD69 32%,
+    #FAF0CE 50%,
+    #D6AE4F 68%,
+    #9C741E 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Haute Couture Sharp Gold Button with Foil Sweep */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #B38725 0%, #E5C573 48%, #C49833 100%);
+  color: #0D0C0A;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px -12px rgba(230, 198, 117, 0.55);
+  filter: brightness(1.05);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(140%);
+}
+
+.btn-gold-outline {
+  position: relative;
+  border: 1px solid rgba(230, 198, 117, 0.5);
+  color: #E6C675;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(13, 12, 10, 0.45);
+  backdrop-filter: blur(12px);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-outline:hover {
+  background: rgba(230, 198, 117, 0.12);
+  border-color: #F5E5B8;
+  color: #FBF9F5;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 35px -15px rgba(230, 198, 117, 0.35);
+}
+
+/* Architectural Hairlines & Atelier Surfaces */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(230, 198, 117, 0.45), transparent);
+}
+
+.luxury-card {
+  background: linear-gradient(180deg, rgba(24, 22, 19, 0.92) 0%, rgba(13, 12, 10, 0.98) 100%);
+  border: 1px solid rgba(197, 155, 56, 0.18);
+  transition: border-color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.luxury-card:hover {
+  border-color: rgba(230, 198, 117, 0.5);
+  box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.9), 0 0 38px -18px rgba(230, 198, 117, 0.22);
+}
+
+/* Subtle Architectural Grid */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(230, 198, 117, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 198, 117, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Whisper-Subtle Film Grain for Vogue Print Depth */
+.editorial-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hypnotic Couture Marquee Ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow Ambient Halo Rotation for Trophy Spotlight */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 42s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0C0A;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 155, 56, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 198, 117, 0.65);
+}
